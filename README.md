@@ -1,12 +1,43 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+# 📱 Project Setup Guide
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🔧 Prerequisites
+- Install **Android Studio**
+- Install **Visual Studio Code**
+- Install **Node.js (LTS version)**
+- Install **Capacitor CLI** globally  
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## ⚡ Setup Instructions
+- Open the project in VS Code  
+  code .
+
+- Install all libraries  
+  npm install
+
+- Search the entire project for the old URL and replace it with the new URL  
+  (Do this for both frontend and backend)
+
+- Initialize Capacitor  
+  npx cap init  
+  (Enter App Name and App ID when prompted)
+
+- Add Android platform  
+  npx cap add android
+
+- Copy web build files into native Android project  
+  npx cap copy  
+         
+- Sync Capacitor dependencies  
+  npx cap sync
+
+- Open the project in Android Studio  
+  npx cap open android
+
+## 📲 Android Build
+In Android Studio, connect a device or start an emulator and click **Run ▶** to build and launch the app.
+
+## ✅ Notes
+Whenever dependencies or assets are updated, run `npx cap sync` before building again. Always make sure the old URLs are replaced with the new ones before creating the build.
