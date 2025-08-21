@@ -1,0 +1,66 @@
+--- Folder Structure ---
+.env
+.gitignore
+[docs]
+    └── .project_structure_filter
+eslint.config.js
+index.html
+logo.jpg
+package-lock.json
+package.json
+[public]
+    ├── [exceldata]
+        └── sample.xlsx
+    └── vite.svg
+README.md
+[src]
+    ├── App.css
+    ├── App.jsx
+    ├── App.test.js
+    ├── [assets]
+        └── react.svg
+    ├── [components]
+        ├── AddUserForm.jsx
+        ├── AdminPanel.jsx
+        ├── AdminSignup.jsx
+        ├── AuthContext.jsx
+        ├── BulkUpload.jsx
+        ├── Dashboard.jsx
+        ├── DeleteUsersByTag.jsx
+        ├── ForgotPassword.jsx
+        ├── Login.jsx
+        ├── LogoutOnClose.jsx
+        ├── ProfileMenu.jsx
+        ├── Signup.jsx
+        ├── UserList.jsx
+        └── ViewImages.jsx
+    ├── [data]
+        └── data.js
+    ├── index.css
+    ├── logo.jpg
+    ├── logo.svg
+    ├── main.jsx
+    ├── reportWebVitals.js
+    ├── setupTests.js
+    ├── [styles]
+        ├── adduserform.css
+        ├── adminpanel.css
+        ├── bulkupload.css
+        ├── dashboard.css
+        ├── deletebytags.css
+        ├── desktop.css
+        ├── ForgotPassword.css
+        ├── Login.css
+        ├── profilemenu.css
+        ├── Signup.css
+        ├── userlist.css
+        └── viewimages.css
+    └── [utils]
+        ├── api.js
+        └── encryption.js
+[src3]
+    ├── App.css
+    └── index.css
+vite.config.js
+
+--- File Contents ---

@@ -1,0 +1,180 @@
+/* Delete by tags component styles */
+.delete-by-tags-container {
+    margin: 20px 0;
+  }
+  
+  .delete-by-tags-button {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+  }
+  
+  .delete-by-tags-button:hover {
+    background-color: #d32f2f;
+  }
+  
+  /* Modal styles */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .modal-content {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 500px;
+    overflow: hidden;
+  }
+  
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .modal-header h3 {
+    margin: 0;
+    color: #333;
+  }
+  
+  .close-button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+  }
+  
+  .close-button:hover {
+    color: #333;
+  }
+  
+  .modal-body {
+    padding: 24px;
+  }
+  
+  /* Tags list styles */
+  .tags-container h4 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #333;
+  }
+  
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  
+  .tag-item {
+    background-color: #f5f5f5;
+    color: #333;
+    padding: 8px 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid #e0e0e0;
+  }
+  
+  .tag-item:hover {
+    background-color: #e0e0e0;
+  }
+  
+  .tag-item.selected {
+    background-color: #2196f3;
+    color: white;
+    border-color: #1976d2;
+  }
+  
+  /* Confirmation styles */
+  .confirmation-container {
+    margin-top: 24px;
+    padding: 16px;
+    background-color: #fff8e1;
+    border-radius: 4px;
+    border-left: 4px solid #ffc107;
+  }
+  
+  .affected-users-count {
+    margin-bottom: 16px;
+    color: #333;
+  }
+  
+  .affected-users-count strong {
+    color: #d32f2f;
+  }
+  
+  .confirm-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  
+  .confirm-checkbox label {
+    color: #333;
+    cursor: pointer;
+  }
+  
+  .confirm-checkbox input {
+    cursor: pointer;
+  }
+  
+  .delete-button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+  }
+  
+  .delete-button.confirm {
+    background-color: #f44336;
+    color: white;
+  }
+  
+  .delete-button.confirm:hover {
+    background-color: #d32f2f;
+  }
+  
+  .delete-button.disabled {
+    background-color: #e0e0e0;
+    color: #999;
+    cursor: not-allowed;
+  }
+  
+  .loading-spinner {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+  }
+  
+  .no-tags-message {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+  }
