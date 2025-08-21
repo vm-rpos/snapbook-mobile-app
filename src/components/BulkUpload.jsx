@@ -5,9 +5,9 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import DeleteUsersByTag from "./DeleteUsersByTag";
-import api from '../utils/api'
+import api from "../utils/api";
 
-const API_URL = "https://snapbook-be-render-zqky.onrender.com";
+const API_URL = "https://be.vmsnapbook.com";
 // const API_URL = "http://localhost:5000";
 
 const BulkUpload = ({ handleBulkUpload }) => {
@@ -23,8 +23,14 @@ const BulkUpload = ({ handleBulkUpload }) => {
   const validateUserData = (user, index) => {
     const errors = [];
 
-    if (!user.username || user.username.length < 3 || user.username.length > 50) {
-      errors.push(`Row ${index + 1}: Username must be between 3 and 50 characters`);
+    if (
+      !user.username ||
+      user.username.length < 3 ||
+      user.username.length > 50
+    ) {
+      errors.push(
+        `Row ${index + 1}: Username must be between 3 and 50 characters`
+      );
     }
 
     if (!user.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.email)) {
@@ -32,7 +38,9 @@ const BulkUpload = ({ handleBulkUpload }) => {
     }
 
     if (!user.password || user.password.length < 8) {
-      errors.push(`Row ${index + 1}: Password must be at least 8 characters long`);
+      errors.push(
+        `Row ${index + 1}: Password must be at least 8 characters long`
+      );
     }
 
     if (!user.phone) {
@@ -46,7 +54,8 @@ const BulkUpload = ({ handleBulkUpload }) => {
     const file = e.target.files[0];
     if (file) {
       if (
-        file.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
+        file.type ===
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
         file.type === "application/vnd.ms-excel"
       ) {
         setExcelFile(file);
@@ -91,7 +100,9 @@ const BulkUpload = ({ handleBulkUpload }) => {
           const users = jsonData.map((row, index) => {
             const user = {
               username: String(row.username || "").trim(),
-              email: String(row.email || "").trim().toLowerCase(),
+              email: String(row.email || "")
+                .trim()
+                .toLowerCase(),
               password: String(row.password || "").trim(),
               phone: String(row.phone || "").trim(),
               tags: String(row.tags || "").trim(), // Added tags field processing
@@ -110,7 +121,9 @@ const BulkUpload = ({ handleBulkUpload }) => {
               message: "Validation errors:",
               details: validationErrors,
             });
-            toast.error(`Validation errors found: ${validationErrors.length} issues`);
+            toast.error(
+              `Validation errors found: ${validationErrors.length} issues`
+            );
             setUploadProgress(0);
             return;
           }
@@ -135,7 +148,10 @@ const BulkUpload = ({ handleBulkUpload }) => {
             }
           } else {
             // Direct API call if no handler provided
-            const response = await axios.post(`${API_URL}/api/folder/users/upload`, users);
+            const response = await axios.post(
+              `${API_URL}/api/folder/users/upload`,
+              users
+            );
             if (response.status === 201) {
               setUploadProgress(100);
               setUploadStatus({
@@ -143,7 +159,9 @@ const BulkUpload = ({ handleBulkUpload }) => {
                 message: `Successfully registered ${users.length} users`,
                 details: response.data.message,
               });
-              toast.success(`Added users: bulk upload from excel (${users.length} users uploaded)`);
+              toast.success(
+                `Added users: bulk upload from excel (${users.length} users uploaded)`
+              );
               setExcelFile(null);
               setTimeout(() => {
                 setIsModalOpen(false);
@@ -154,7 +172,9 @@ const BulkUpload = ({ handleBulkUpload }) => {
           console.error("Error processing Excel:", error);
           setUploadStatus({
             type: "error",
-            message: error.response?.data?.message || "Error processing Excel file. Please check the format.",
+            message:
+              error.response?.data?.message ||
+              "Error processing Excel file. Please check the format.",
           });
           toast.error("Error processing Excel file. Please check the format.");
           setUploadProgress(0);
@@ -166,7 +186,9 @@ const BulkUpload = ({ handleBulkUpload }) => {
       console.error("Error uploading Excel:", error);
       setUploadStatus({
         type: "error",
-        message: error.response?.data?.message || "Error uploading file. Please try again.",
+        message:
+          error.response?.data?.message ||
+          "Error uploading file. Please try again.",
       });
       toast.error("Error uploading file. Please try again.");
       setUploadProgress(0);
@@ -216,7 +238,11 @@ const BulkUpload = ({ handleBulkUpload }) => {
               strokeWidth="2"
               style={{ width: "24px", height: "24px", stroke: "black" }}
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 19l-7-7 7-7"
+              />
             </svg>
           </button>
           <h3 className="admin-title">Users</h3>
@@ -239,9 +265,14 @@ const BulkUpload = ({ handleBulkUpload }) => {
 
             <div className="modal-body">
               <div className="file-upload-section">
-                <label className="file-upload-label">Upload Excel File (.xlsx, .xls)</label>
+                <label className="file-upload-label">
+                  Upload Excel File (.xlsx, .xls)
+                </label>
                 <p className="upload-instructions">
-                  Excel columns should be: <strong>username</strong>, <strong>phone</strong>, <strong>email</strong>, <strong>password</strong>, <strong>tags</strong> (optional), <strong>role</strong> (optional)
+                  Excel columns should be: <strong>username</strong>,{" "}
+                  <strong>phone</strong>, <strong>email</strong>,{" "}
+                  <strong>password</strong>, <strong>tags</strong> (optional),{" "}
+                  <strong>role</strong> (optional)
                 </p>
                 <input
                   id="excel-upload"
@@ -265,7 +296,11 @@ const BulkUpload = ({ handleBulkUpload }) => {
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                     strokeWidth="2"
-                    style={{ width: "20px", height: "20px", marginRight: "8px" }}
+                    style={{
+                      width: "20px",
+                      height: "20px",
+                      marginRight: "8px",
+                    }}
                   >
                     <path
                       strokeLinecap="round"
@@ -279,7 +314,10 @@ const BulkUpload = ({ handleBulkUpload }) => {
 
               {uploadProgress > 0 && uploadProgress < 100 && (
                 <div className="progress-bar-container">
-                  <div className="progress-bar" style={{ width: `${uploadProgress}%` }}></div>
+                  <div
+                    className="progress-bar"
+                    style={{ width: `${uploadProgress}%` }}
+                  ></div>
                 </div>
               )}
 
@@ -302,10 +340,14 @@ const BulkUpload = ({ handleBulkUpload }) => {
 
               <button
                 onClick={handleExcelUpload}
-                disabled={!excelFile || (uploadProgress > 0 && uploadProgress < 100)}
+                disabled={
+                  !excelFile || (uploadProgress > 0 && uploadProgress < 100)
+                }
                 className="upload-button"
               >
-                {uploadProgress > 0 && uploadProgress < 100 ? "Uploading..." : "Upload Excel"}
+                {uploadProgress > 0 && uploadProgress < 100
+                  ? "Uploading..."
+                  : "Upload Excel"}
               </button>
             </div>
           </div>

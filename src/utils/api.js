@@ -1,10 +1,10 @@
-import axios from 'axios';
+import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://snapbook-be-render-zqky.onrender.com",
+  baseURL: "https://be.vmsnapbook.com",
   // baseURL: "http://localhost:5000",
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
   withCredentials: true,
 });
@@ -12,7 +12,7 @@ const api = axios.create({
 // Request interceptor to add the access token to headers
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('accessToken');
+    const token = localStorage.getItem("accessToken");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -26,19 +26,24 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
-    
+
     // Handle token expiration (status 493)
     if (error.response?.status === 493) {
-      const refreshToken = localStorage.getItem('refreshToken');
+      const refreshToken = localStorage.getItem("refreshToken");
       if (refreshToken) {
         try {
-          const refreshResponse = await axios.post(`${"http://localhost:5000"}/api/auth/refresh-token`, { refreshToken });
-          
-          localStorage.setItem('accessToken', refreshResponse.data.accessToken);
-          originalRequest.headers['Authorization'] = `Bearer ${refreshResponse.data.accessToken}`;
+          const refreshResponse = await axios.post(
+            `${"http://localhost:5000"}/api/auth/refresh-token`,
+            { refreshToken }
+          );
+
+          localStorage.setItem("accessToken", refreshResponse.data.accessToken);
+          originalRequest.headers[
+            "Authorization"
+          ] = `Bearer ${refreshResponse.data.accessToken}`;
           return axios(originalRequest);
         } catch (refreshError) {
-          console.error('Error refreshing token:', refreshError);
+          console.error("Error refreshing token:", refreshError);
           await handleLogout(); // Use the new logout handler
           return Promise.reject(refreshError);
         }
@@ -48,25 +53,28 @@ api.interceptors.response.use(
     }
 
     // Don't retry if we've already tried or it's not a network error
-    if (originalRequest._retry || 
-        (!error.code && error.response && error.response.status !== 0)) {
+    if (
+      originalRequest._retry ||
+      (!error.code && error.response && error.response.status !== 0)
+    ) {
       return Promise.reject(error);
     }
 
     // Retry logic for network-related errors or 500s (server errors)
-    if (error.code === 'ECONNABORTED' || 
-        error.code === 'ERR_NETWORK' || 
-        error.code === 'ERR_CONNECTION_RESET' ||
-        (error.response && error.response.status >= 500)) {
-      
+    if (
+      error.code === "ECONNABORTED" ||
+      error.code === "ERR_NETWORK" ||
+      error.code === "ERR_CONNECTION_RESET" ||
+      (error.response && error.response.status >= 500)
+    ) {
       originalRequest._retry = true;
-      
+
       // Wait 1 second before retrying
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
       return api(originalRequest);
     }
-    
+
     return Promise.reject(error);
   }
 );
@@ -74,22 +82,22 @@ api.interceptors.response.use(
 // Centralized logout handler
 export const handleLogout = async () => {
   try {
-    const userId = localStorage.getItem('userId');
+    const userId = localStorage.getItem("userId");
     if (userId) {
       // Call the backend to delete the token document
-      await api.post('/api/auth/logout', { userId });
+      await api.post("/api/auth/logout", { userId });
     }
   } catch (error) {
-    console.error('Logout error:', error);
+    console.error("Logout error:", error);
   } finally {
     // Always clear local storage and redirect, even if the API call fails
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
-    localStorage.removeItem('userRole');
-    localStorage.removeItem('userId');
-    localStorage.removeItem('userEmail');
-    localStorage.removeItem('username');
-    window.location.href = '/login';
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("userId");
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("username");
+    window.location.href = "/login";
   }
 };
 

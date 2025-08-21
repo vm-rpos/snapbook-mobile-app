@@ -8,7 +8,7 @@ import BulkUpload from "./BulkUpload";
 import DeleteUsersByTag from "./DeleteUsersByTag";
 import "../styles/adminpanel.css";
 
-const API_URL = "https://snapbook-be-render-zqky.onrender.com";
+const API_URL = "https://be.vmsnapbook.com";
 // const API_URL = "http://localhost:5000";
 
 const AdminPanel = () => {
@@ -53,10 +53,12 @@ const AdminPanel = () => {
         role: userData.role === "admin",
         phone: String(userData.phone),
       };
-  
-      const response = await api.post(`${API_URL}/api/folder/users/upload`, [userToAdd]);
+
+      const response = await api.post(`${API_URL}/api/folder/users/upload`, [
+        userToAdd,
+      ]);
       console.log("Add user response:", response.data); // Log for debugging
-      
+
       if (response.status === 201) {
         // Show success toast notification with the message from the response
         toast.success(response.data.message);
@@ -74,7 +76,6 @@ const AdminPanel = () => {
     }
   };
 
-  
   // Delete a user
   const deleteUser = async (id, username) => {
     try {
@@ -98,13 +99,20 @@ const AdminPanel = () => {
         phone: String(updatedUser.phone),
       };
 
-      const response = await api.put(`${API_URL}/api/users/${updatedUser.id}`, userToUpdate);
-      setUsers(users.map((user) => (user.id === updatedUser.id ? response.data : user))); // Update the user in the list
-      
+      const response = await api.put(
+        `${API_URL}/api/users/${updatedUser.id}`,
+        userToUpdate
+      );
+      setUsers(
+        users.map((user) => (user.id === updatedUser.id ? response.data : user))
+      ); // Update the user in the list
+
       // Show toast notification for role change
       const roleText = userToUpdate.role ? "admin" : "student";
-      toast.success(`User ${updatedUser.username}: changed access to ${roleText}`);
-      
+      toast.success(
+        `User ${updatedUser.username}: changed access to ${roleText}`
+      );
+
       return true;
     } catch (error) {
       console.error("Error updating user:", error);
@@ -114,41 +122,46 @@ const AdminPanel = () => {
   };
 
   // Handle bulk upload of users
- // Handle bulk upload of users
-const handleBulkUpload = async (newUsers) => {
-  setLoading(true);
-  setError(null); // Clear any previous errors
-  try {
-    const formattedUsers = newUsers.map((user) => ({
-      ...user,
-      role: user.role === "admin",
-      phone: String(user.phone),
-      tags: String(user.tags || "") // Ensure tags are properly included
-    }));
-    
-    // Use the API endpoint that's used in the addUser function for consistency
-    const response = await api.post(`${API_URL}/api/folder/users/upload`, formattedUsers);
-    
-    if (response.status === 201) {
-      // Refresh the user list after successful upload
-      fetchUsers();
-      
-      // Show success toast notification
-      toast.success(`Added users: bulk upload from excel (${formattedUsers.length} users uploaded)`);
-      
-      return true;
-    } else {
-      throw new Error("Bulk upload failed");
+  // Handle bulk upload of users
+  const handleBulkUpload = async (newUsers) => {
+    setLoading(true);
+    setError(null); // Clear any previous errors
+    try {
+      const formattedUsers = newUsers.map((user) => ({
+        ...user,
+        role: user.role === "admin",
+        phone: String(user.phone),
+        tags: String(user.tags || ""), // Ensure tags are properly included
+      }));
+
+      // Use the API endpoint that's used in the addUser function for consistency
+      const response = await api.post(
+        `${API_URL}/api/folder/users/upload`,
+        formattedUsers
+      );
+
+      if (response.status === 201) {
+        // Refresh the user list after successful upload
+        fetchUsers();
+
+        // Show success toast notification
+        toast.success(
+          `Added users: bulk upload from excel (${formattedUsers.length} users uploaded)`
+        );
+
+        return true;
+      } else {
+        throw new Error("Bulk upload failed");
+      }
+    } catch (error) {
+      setError("Bulk upload failed: " + error.message);
+      console.error("Error during bulk upload:", error);
+      toast.error(`Bulk upload failed: ${error.message || "Unknown error"}`);
+      return false;
+    } finally {
+      setLoading(false);
     }
-  } catch (error) {
-    setError("Bulk upload failed: " + error.message);
-    console.error("Error during bulk upload:", error);
-    toast.error(`Bulk upload failed: ${error.message || "Unknown error"}`);
-    return false;
-  } finally {
-    setLoading(false);
-  }
-};
+  };
 
   return (
     <div className="admin-panel">
@@ -179,7 +192,10 @@ const handleBulkUpload = async (newUsers) => {
             <span className="close" onClick={() => setShowAddUserModal(false)}>
               &times;
             </span>
-            <AddUserForm addUser={addUser} onSuccess={() => setShowAddUserModal(false)} />
+            <AddUserForm
+              addUser={addUser}
+              onSuccess={() => setShowAddUserModal(false)}
+            />
           </div>
         </div>
       )}

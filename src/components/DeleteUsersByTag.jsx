@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import "../styles/deletebytags.css"; // You'll need to create this CSS file
 
 // const API_URL = "http://localhost:5000";
-const API_URL = "https://snapbook-be-render-zqky.onrender.com";
+const API_URL = "https://be.vmsnapbook.com";
 
 const DeleteUsersByTag = ({ onUsersDeleted }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -35,9 +35,11 @@ const DeleteUsersByTag = ({ onUsersDeleted }) => {
       setAffectedUserCount(0);
       return;
     }
-    
+
     try {
-      const response = await axios.get(`${API_URL}/api/folder/users/count-by-tag/${tag}`);
+      const response = await axios.get(
+        `${API_URL}/api/folder/users/count-by-tag/${tag}`
+      );
       setAffectedUserCount(response.data.count);
     } catch (error) {
       console.error("Error fetching user count:", error);
@@ -55,23 +57,31 @@ const DeleteUsersByTag = ({ onUsersDeleted }) => {
   // Delete users by tag
   const deleteUsersByTag = async () => {
     if (!selectedTag || !confirmDelete) return;
-    
+
     setIsDeleting(true);
     try {
-      const response = await axios.delete(`${API_URL}/api/folder/users/by-tag/${selectedTag}`);
-      
+      const response = await axios.delete(
+        `${API_URL}/api/folder/users/by-tag/${selectedTag}`
+      );
+
       if (response.status === 200) {
-        toast.success(`Successfully deleted ${response.data.deletedCount} users with tag "${selectedTag}"`);
-        
+        toast.success(
+          `Successfully deleted ${response.data.deletedCount} users with tag "${selectedTag}"`
+        );
+
         // Close modal and refresh parent component
         setIsModalOpen(false);
-        if (onUsersDeleted && typeof onUsersDeleted === 'function') {
+        if (onUsersDeleted && typeof onUsersDeleted === "function") {
           onUsersDeleted();
         }
       }
     } catch (error) {
       console.error("Error deleting users:", error);
-      toast.error(`Failed to delete users: ${error.response?.data?.message || "Unknown error"}`);
+      toast.error(
+        `Failed to delete users: ${
+          error.response?.data?.message || "Unknown error"
+        }`
+      );
     } finally {
       setIsDeleting(false);
       setConfirmDelete(false);
@@ -111,15 +121,19 @@ const DeleteUsersByTag = ({ onUsersDeleted }) => {
               {loading ? (
                 <div className="loading-spinner">Loading tags...</div>
               ) : allTags.length === 0 ? (
-                <div className="no-tags-message">No tags found in the system.</div>
+                <div className="no-tags-message">
+                  No tags found in the system.
+                </div>
               ) : (
                 <div className="tags-container">
                   <h4>Select a tag to delete users:</h4>
                   <div className="tags-list">
                     {allTags.map((tag, index) => (
-                      <div 
-                        key={index} 
-                        className={`tag-item ${selectedTag === tag ? 'selected' : ''}`}
+                      <div
+                        key={index}
+                        className={`tag-item ${
+                          selectedTag === tag ? "selected" : ""
+                        }`}
                         onClick={() => handleTagSelect(tag)}
                       >
                         {tag}
@@ -132,9 +146,10 @@ const DeleteUsersByTag = ({ onUsersDeleted }) => {
               {selectedTag && (
                 <div className="confirmation-container">
                   <div className="affected-users-count">
-                    This action will delete <strong>{affectedUserCount}</strong> users with tag: <strong>"{selectedTag}"</strong>
+                    This action will delete <strong>{affectedUserCount}</strong>{" "}
+                    users with tag: <strong>"{selectedTag}"</strong>
                   </div>
-                  
+
                   <div className="confirm-checkbox">
                     <input
                       type="checkbox"
@@ -146,11 +161,13 @@ const DeleteUsersByTag = ({ onUsersDeleted }) => {
                       I understand this action is irreversible
                     </label>
                   </div>
-                  
+
                   <button
                     onClick={deleteUsersByTag}
                     disabled={!confirmDelete || isDeleting}
-                    className={`delete-button ${confirmDelete ? 'confirm' : 'disabled'}`}
+                    className={`delete-button ${
+                      confirmDelete ? "confirm" : "disabled"
+                    }`}
                   >
                     {isDeleting ? "Deleting..." : "Delete Users"}
                   </button>

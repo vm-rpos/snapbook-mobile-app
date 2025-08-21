@@ -1,12 +1,12 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
   preview: {
     host: "0.0.0.0",
     port: 5173,
-    allowedHosts: ["snapbook-fe-render-1-lo77.onrender.com"]
+    allowedHosts: ["www.vmsnapbook.com"],
   },
   server: {
     host: "0.0.0.0",
@@ -14,7 +14,7 @@ export default defineConfig({
   },
   // Add this for Capacitor
   build: {
-    outDir: 'dist',
+    outDir: "dist",
     emptyOutDir: true,
-  }
-})
+  },
+});

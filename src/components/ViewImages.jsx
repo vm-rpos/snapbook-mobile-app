@@ -4,7 +4,7 @@ import { useAuth } from "./AuthContext";
 import api from "../utils/api";
 import toast from "react-hot-toast";
 
-const API_URL = "https://snapbook-be-render-zqky.onrender.com";
+const API_URL = "https://be.vmsnapbook.com";
 //const API_URL = "http://localhost:5000";
 
 const ViewImages = ({ folder, onFolderUpdate }) => {
@@ -24,7 +24,7 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
   const [error, setError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  
+
   // Zoom and pinch state
   const [isZoomed, setIsZoomed] = useState(false);
   const [scale, setScale] = useState(1);
@@ -68,7 +68,7 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
       setIsLoading(false);
     }
   }, [folder]);
-  
+
   const toggleOptions = () => {
     setShowOptions((prevState) => !prevState);
   };
@@ -214,7 +214,7 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
     setSelectedImage(image);
     setDialogType("delete");
     setShowDialog(true);
-    setShowOptions(false);  
+    setShowOptions(false);
   };
 
   // Handle confirming image deletion
@@ -344,7 +344,7 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
   }, []);
 
   // Zoom and Pinch functions
-  
+
   // Toggle zoom on click
   const toggleZoom = (e) => {
     // Don't toggle zoom if we're dragging
@@ -352,7 +352,7 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
       e.stopPropagation();
       return;
     }
-    
+
     if (isZoomed) {
       // Reset to initial state
       resetZoomState();
@@ -367,11 +367,11 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
   // Handle mouse down for dragging
   const handleMouseDown = (e) => {
     if (!isZoomed) return;
-    
+
     setIsDragging(true);
     setStartPosition({
       x: e.clientX - position.x,
-      y: e.clientY - position.y
+      y: e.clientY - position.y,
     });
     e.stopPropagation();
   };
@@ -379,10 +379,10 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
   // Handle mouse move for dragging
   const handleMouseMove = (e) => {
     if (!isDragging) return;
-    
+
     const newX = e.clientX - startPosition.x;
     const newY = e.clientY - startPosition.y;
-    
+
     setPosition({ x: newX, y: newY });
     e.stopPropagation();
   };
@@ -395,7 +395,7 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
   // Handle touch events for pinch zoom
   const handleTouchStart = (e) => {
     e.stopPropagation();
-    
+
     if (e.touches.length === 2) {
       // Get the distance between two fingers
       const touch1 = e.touches[0];
@@ -404,7 +404,7 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
         touch2.clientX - touch1.clientX,
         touch2.clientY - touch1.clientY
       );
-      
+
       // Store the initial distance for comparison
       if (imageRef.current) {
         imageRef.current.initialPinchDistance = distance;
@@ -415,7 +415,7 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
       setIsDragging(true);
       setStartPosition({
         x: e.touches[0].clientX - position.x,
-        y: e.touches[0].clientY - position.y
+        y: e.touches[0].clientY - position.y,
       });
     }
   };
@@ -423,7 +423,7 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
   // Handle touch move for pinch zoom
   const handleTouchMove = (e) => {
     e.stopPropagation();
-    
+
     if (e.touches.length === 2 && imageRef.current?.initialPinchDistance) {
       // Calculate new distance
       const touch1 = e.touches[0];
@@ -432,13 +432,15 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
         touch2.clientX - touch1.clientX,
         touch2.clientY - touch1.clientY
       );
-      
+
       // Calculate new scale based on distance change
-      const newScale = (currentDistance / imageRef.current.initialPinchDistance) * imageRef.current.initialScale;
-      
+      const newScale =
+        (currentDistance / imageRef.current.initialPinchDistance) *
+        imageRef.current.initialScale;
+
       // Apply limits to scale
       const limitedScale = Math.min(Math.max(newScale, 1), 5);
-      
+
       setScale(limitedScale);
       setIsZoomed(limitedScale > 1);
     } else if (e.touches.length === 1 && isDragging) {
@@ -462,17 +464,18 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
   const handleWheel = (e) => {
     e.stopPropagation();
     e.preventDefault();
-    
-    if (isZoomed || e.deltaY < 0) { // Allow zooming in from normal state
+
+    if (isZoomed || e.deltaY < 0) {
+      // Allow zooming in from normal state
       const scaleFactor = e.deltaY < 0 ? 1.1 : 0.9;
       const newScale = scale * scaleFactor;
-      
+
       // Apply limits to scale
       const limitedScale = Math.min(Math.max(newScale, 1), 5);
-      
+
       setScale(limitedScale);
       setIsZoomed(limitedScale > 1);
-      
+
       if (limitedScale === 1) {
         // Reset position when fully zoomed out
         setPosition({ x: 0, y: 0 });
@@ -578,7 +581,7 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
                   <button
                     className="options-toggle"
                     onClick={() => {
-                      toggleOptions(); 
+                      toggleOptions();
                       // Attach an event listener to detect clicks outside the menu
                       document.addEventListener("click", (event) => {
                         if (!event.target.closest(".options-dropdown")) {
@@ -592,7 +595,9 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
                   {showOptions && (
                     <div className="options-menu">
                       <button onClick={() => handleEdit(image)}>Edit</button>
-                      <button onClick={() => handleDelete(image)}>Delete</button>
+                      <button onClick={() => handleDelete(image)}>
+                        Delete
+                      </button>
                     </div>
                   )}
                 </div>
@@ -614,12 +619,9 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
               >
                 ‹
               </button>
-              <div 
-                className="carousel-image-container"
-                onWheel={handleWheel}
-              >
+              <div className="carousel-image-container" onWheel={handleWheel}>
                 <div
-                  className={`image-zoom-container ${isZoomed ? 'zoomed' : ''}`}
+                  className={`image-zoom-container ${isZoomed ? "zoomed" : ""}`}
                   onMouseUp={handleMouseUp}
                   onMouseLeave={handleMouseUp}
                   onTouchEnd={handleTouchEnd}
@@ -628,12 +630,16 @@ const ViewImages = ({ folder, onFolderUpdate }) => {
                     ref={imageRef}
                     src={selectedImage.path}
                     alt={selectedImage.name}
-                    className={`popup-image ${isZoomed ? 'zoomed' : ''}`}
+                    className={`popup-image ${isZoomed ? "zoomed" : ""}`}
                     style={{
                       transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
-                      cursor: isZoomed ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in',
-                      transformOrigin: '0 0',
-                      transition: isDragging ? 'none' : 'transform 0.1s ease'
+                      cursor: isZoomed
+                        ? isDragging
+                          ? "grabbing"
+                          : "grab"
+                        : "zoom-in",
+                      transformOrigin: "0 0",
+                      transition: isDragging ? "none" : "transform 0.1s ease",
                     }}
                     onClick={toggleZoom}
                     onMouseDown={handleMouseDown}

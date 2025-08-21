@@ -4,11 +4,12 @@ const config: CapacitorConfig = {
   appId: 'com.yourcompany.snapbook',
   appName: 'SnapBook',
   webDir: 'dist',
-  server: {
-    androidScheme: 'https',
-    url: 'https://snapbook-fe-render-1-lo77.onrender.com',
-    cleartext: true
-  },
+ server: {
+  androidScheme: 'https',
+  url: 'https://www.vmsnapbook.com',
+  cleartext: false // Set to false for production to enforce HTTPS
+}
+,
   plugins: {
     SplashScreen: {
       launchShowDuration: 3000,
